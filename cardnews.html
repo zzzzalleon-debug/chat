@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b70">
+  <meta name="description" content="한양대학교 2026년 2학기 기말고사 간식행사 안내 — 싸이버거 세트, 12월 10일 오후 6시, HIT 406호">
+  <title>기말고사 간식행사 | 한양대학교</title>
+  <style>
+    :root{--navy:#102f58;--blue:#1768ad;--sky:#e8f4ff;--yellow:#ffd34e;--ink:#12243b;--white:#fff}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:#0b1d34;color:var(--white);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;display:grid;place-items:center;padding:28px 18px}
+    .app{width:min(100%,600px)}
+    .topline{display:flex;justify-content:space-between;align-items:center;margin:0 2px 14px;color:#c4d9f1;font-size:.82rem;letter-spacing:.06em}
+    .stage{position:relative;overflow:hidden;border-radius:28px;box-shadow:0 24px 70px #0008;background:var(--navy);aspect-ratio:4/5;min-height:500px}
+    .slide{position:absolute;inset:0;padding:clamp(28px,7vw,52px);display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateX(24px) scale(.985);pointer-events:none;transition:opacity .35s ease,transform .35s ease;overflow:hidden}
+    .slide.active{opacity:1;transform:none;pointer-events:auto}
+    .slide:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:#ffffff0c;right:-130px;top:-140px}
+    .slide:after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:#ffd34e12;left:-100px;bottom:-110px}
+    .slide>*{position:relative;z-index:1}
+    .s1{background:radial-gradient(circle at 85% 76%,#2677be 0,transparent 35%),linear-gradient(145deg,#123b70,#081b35)}
+    .s2{background:linear-gradient(145deg,#145795,#0b2b51)}
+    .s3{background:linear-gradient(145deg,#112d54,#174b82)}
+    .s4{background:radial-gradient(circle at 80% 22%,#2777b8 0,transparent 33%),linear-gradient(145deg,#103768,#091d39)}
+    .tag{font-size:.82rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow)}
+    h1,h2,p{margin:0}
+    h1{font-size:clamp(2.25rem,8vw,4rem);line-height:1.13;letter-spacing:-.055em;margin-top:18px}
+    h2{font-size:clamp(1.85rem,7vw,3.3rem);line-height:1.2;letter-spacing:-.045em;margin-top:14px}
+    .lead{font-size:clamp(1rem,3.4vw,1.22rem);line-height:1.65;color:#e0edfb;margin-top:18px}
+    .burger{font-size:clamp(6rem,23vw,10rem);line-height:1;margin:28px auto 18px;filter:drop-shadow(0 15px 12px #05172d88);animation:bob 3s ease-in-out infinite}
+    @keyframes bob{50%{transform:translateY(-9px) rotate(-3deg)}}
+    .menu-pill{display:inline-flex;align-self:flex-start;align-items:center;gap:9px;background:var(--yellow);color:#18365b;border-radius:999px;padding:12px 20px;font-size:1.08rem;font-weight:850;margin-top:24px;box-shadow:0 8px 24px #061a3266}
+    .menu-pill span{font-size:1.25rem}
+    .event{display:grid;gap:12px;margin-top:30px}
+    .event-row{display:grid;grid-template-columns:78px 1fr;align-items:center;gap:14px;padding:17px 18px;border:1px solid #ffffff2b;background:#ffffff12;border-radius:16px;backdrop-filter:blur(8px)}
+    .event-row b{font-size:.84rem;color:#b8d8f8;letter-spacing:.08em}
+    .event-row strong{font-size:clamp(1.05rem,4vw,1.4rem);line-height:1.35}
+    .closing{font-size:clamp(1.1rem,4vw,1.45rem);line-height:1.65;color:#e3effc;margin-top:18px}
+    .closing strong{color:var(--yellow)}
+    .controls{display:flex;align-items:center;justify-content:space-between;margin-top:15px;gap:12px}
+    .navbtn{border:1px solid #ffffff35;background:#ffffff12;color:white;border-radius:999px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;transition:background .2s,transform .2s}
+    .navbtn:hover{background:#ffffff24}.navbtn:active{transform:scale(.96)}.navbtn:disabled{opacity:.35;cursor:default}
+    .dots{display:flex;gap:8px;align-items:center;justify-content:center;flex:1}
+    .dot{border:0;width:8px;height:8px;padding:0;border-radius:9px;background:#ffffff55;cursor:pointer;transition:all .25s}
+    .dot[aria-current="true"]{width:24px;background:var(--yellow)}
+    .hint{text-align:center;color:#a9bfd9;font-size:.78rem;margin-top:12px}
+    @media(max-width:460px){body{padding:16px 12px}.stage{min-height:470px;border-radius:22px}.slide{padding:28px}.event-row{grid-template-columns:66px 1fr;padding:15px}.navbtn{padding:9px 12px;font-size:.9rem}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+    @media print{body{background:white;padding:0;display:block}.app{width:100%;max-width:none}.topline,.controls,.hint{display:none}.stage{overflow:visible;aspect-ratio:auto;min-height:0;border-radius:0;box-shadow:none;background:white}.slide{position:relative;inset:auto;opacity:1;transform:none;pointer-events:auto;width:100%;aspect-ratio:4/5;break-after:page;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}.slide:last-child{break-after:auto;page-break-after:auto}}
+  </style>
+</head>
+<body>
+  <main class="app" aria-label="한양대학교 기말고사 간식행사 카드뉴스">
+    <div class="topline"><span>HANYANG UNIVERSITY</span><span id="counter">01 / 04</span></div>
+    <section class="stage" aria-live="polite">
+      <article class="slide s1 active" aria-label="카드 1: 행사 소개">
+        <div class="tag">2026 · 2학기</div>
+        <h1>기말고사,<br>든든하게<br>챙겨 가요!</h1>
+        <p class="lead">시험에 집중하는 여러분을 위한<br>한양대학교 간식행사</p>
+        <div class="burger" aria-hidden="true">🍔</div>
+      </article>
+      <article class="slide s2" aria-label="카드 2: 간식 안내">
+        <div class="tag">시험 기간 간식</div>
+        <div class="burger" aria-hidden="true">🍔</div>
+        <h2>오늘의 간식은<br>싸이버거 세트!</h2>
+        <p class="lead">맛있게 먹고, 남은 시험도 힘내요.</p>
+        <div class="menu-pill"><span aria-hidden="true">🍟</span> 싸이버거 세트</div>
+      </article>
+      <article class="slide s3" aria-label="카드 3: 일시와 장소">
+        <div class="tag">일시 · 장소</div>
+        <h2>여기서<br>만나요</h2>
+        <div class="event">
+          <div class="event-row"><b>날짜</b><strong>12월 10일 (목)</strong></div>
+          <div class="event-row"><b>시간</b><strong>오후 6시</strong></div>
+          <div class="event-row"><b>장소</b><strong>HIT 406호</strong></div>
+        </div>
+      </article>
+      <article class="slide s4" aria-label="카드 4: 응원">
+        <div class="tag">HANYANG · CHEER UP</div>
+        <div class="burger" aria-hidden="true">💙</div>
+        <h2>시험 끝까지<br>힘내요!</h2>
+        <p class="closing">싸이버거 세트와 함께<br><strong>기말고사를 응원합니다.</strong></p>
+        <div class="menu-pill"><span aria-hidden="true">📍</span> 12.10 (목) · HIT 406호</div>
+      </article>
+    </section>
+    <nav class="controls" aria-label="카드 이동">
+      <button class="navbtn" id="prev" type="button" aria-label="이전 카드">← 이전</button>
+      <div class="dots" role="group" aria-label="카드 선택">
+        <button class="dot" aria-label="1번 카드" aria-current="true"></button><button class="dot" aria-label="2번 카드" aria-current="false"></button><button class="dot" aria-label="3번 카드" aria-current="false"></button><button class="dot" aria-label="4번 카드" aria-current="false"></button>
+      </div>
+      <button class="navbtn" id="next" type="button" aria-label="다음 카드">다음 →</button>
+    </nav>
+    <p class="hint">버튼이나 키보드 ← → 로 넘겨보세요 · 인쇄하면 카드별로 저장할 수 있어요</p>
+  </main>
+  <script>
+    const slides=[...document.querySelectorAll('.slide')];
+    const dots=[...document.querySelectorAll('.dot')];
+    const counter=document.querySelector('#counter');
+    let current=0;
+    function show(index){current=(index+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('active',i===current));dots.forEach((d,i)=>d.setAttribute('aria-current',i===current?'true':'false'));counter.textContent=`0${current+1} / 0${slides.length}`;document.querySelector('#prev').disabled=current===0;document.querySelector('#next').disabled=current===slides.length-1;}
+    document.querySelector('#prev').addEventListener('click',()=>show(current-1));
+    document.querySelector('#next').addEventListener('click',()=>show(current+1));
+    dots.forEach((dot,i)=>dot.addEventListener('click',()=>show(i)));
+    document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(current+1);if(e.key==='ArrowLeft')show(current-1)});
+    show(0);
+  </script>
+</body>
+</html>
